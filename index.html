@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153a30">
+<title>Estira · Tu panel de ejercicios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><span aria-hidden="true">✳</span> Estira</a>
+  <a href="#ejercicios" class="nav">Mis ejercicios <span aria-hidden="true">↘</span></a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> TU PANEL DE EJERCICIOS</p>
+      <h1>Tu rutina,<br><em>a tu ritmo.</em></h1>
+      <p>Organiza tus ejercicios y ajusta las series, las repeticiones y el tiempo para cada grupo de edad.</p>
+      <a class="cta" href="#ejercicios">Explorar ejercicios <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><canvas id="hero-pose" width="640" height="500"></canvas></div>
+  </section>
+  <section id="ejercicios" aria-labelledby="heading">
+    <div class="section-head">
+      <div><h2>Mis ejercicios</h2><p id="count" aria-live="polite"></p></div>
+      <button type="button" class="primary" id="add"><span aria-hidden="true">＋</span> Añadir ejercicio</button>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters" aria-label="Filtrar por categoría"></div>
+      <label class="age">Grupo de edad <select id="group">
+        <option value="child">6–12 años</option><option value="teen">13–17 años</option>
+        <option value="adult" selected>18–64 años</option><option value="older">65 años o más</option>
+      </select></label>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+<footer class="wrap">Estira <span>Los cambios se guardan en este navegador.</span></footer>
+<dialog id="editor" aria-labelledby="editor-heading">
+  <form id="form">
+    <div class="dialog-head"><h2 id="editor-heading">Editar ejercicio</h2><button class="close" id="close" type="button" aria-label="Cerrar">×</button></div>
+    <label>Nombre del ejercicio<input name="name" maxlength="80" required></label>
+    <label>Categoría<select name="category"><option>Cardio</option><option>Tren inferior</option><option>Tren superior</option><option>Zona media</option><option>Movilidad</option></select></label>
+    <fieldset><legend id="settings-heading">Series por grupo de edad</legend>
+      <p class="hint">Indica el tiempo en segundos por serie. Puedes dejar en blanco cualquier dato.</p>
+      <table><thead><tr><th scope="col">Edad</th><th scope="col">Series</th><th scope="col">Reps.</th><th scope="col">Seg.</th></tr></thead><tbody id="settings"></tbody></table>
+    </fieldset>
+    <div class="dialog-actions"><button type="button" class="secondary" id="cancel">Cancelar</button><button type="submit" class="primary">Guardar cambios</button></div>
+  </form>
+</dialog>
+<div id="status" role="status"></div>
+</body>
+</html>
