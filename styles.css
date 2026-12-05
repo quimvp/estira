@@ -45,6 +45,9 @@ h1 em { color: #e5eea1; font-weight: 400; }
 .filters { display: flex; gap: 7px; flex-wrap: wrap; }
 .filters button { border: 1px solid var(--line); border-radius: 30px; background: #fff9; padding: 7px 12px; font-size: .81rem; font-weight: 600; }
 .filters [aria-pressed="true"] { background: #e2edbd; border-color: #bccc9d; }
+.age-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+input[type="checkbox"] { accent-color: #1d4436; width: 1rem; height: 1rem; }
+.empty { grid-column: 1 / -1; color: var(--muted); }
 .age { font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: .55rem; }
 select, input { border: 1px solid #cbd4c8; background: #fff; border-radius: 9px; padding: .5rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 18px; }

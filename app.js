@@ -50,12 +50,28 @@ const examples = [
   ["Plancha con rodillas","Zona media","kneePlank"]
 ].map(([name, category, pose, prop], index) => ({ id: "example-" + index, name, category, pose, prop, plans: {} }));
 
+// Starter selections for the catalog. Each card can override these groups.
+const defaultPoses = {
+  child: new Set(["jack", "knees", "rope", "march", "box", "squat", "lunge", "wallPush", "kneePlank"]),
+  older: new Set(["march", "squat", "wallPush", "incline", "sit", "lunge"])
+};
+const defaultGroups = new Map(examples.map(({ id, pose, prop }) => [
+  id,
+  Object.keys(groups).filter((age) => {
+    if (age === "adult") return true;
+    if (age === "teen") return !["dip", "rotate"].includes(pose);
+    if (age === "older" && pose === "lunge") return prop === "frontChair";
+    return defaultPoses[age].has(pose);
+  })
+]));
+
 const storageKey = "estira-exercises-v1";
 const editor = document.querySelector("#editor");
 const form = document.querySelector("#form");
 const cards = document.querySelector("#cards");
 const filterBar = document.querySelector("#filters");
 const group = document.querySelector("#group");
+const showAll = document.querySelector("#show-all");
 const status = document.querySelector("#status");
 const settings = document.querySelector("#settings");
 const metrics = { sets: "Series", reps: "Reps. por serie", seconds: "Tiempo por serie" };
@@ -152,14 +168,26 @@ function draw(canvas, poseName, prop, hero = false) {
   context.fill();
 }
 
+function exerciseGroups(exercise) {
+  return exercise.ageGroups ?? defaultGroups.get(exercise.id) ?? Object.keys(groups);
+}
+
 function render() {
   cards.replaceChildren();
-  const shown = list.filter((exercise) => filter === "Todos" || exercise.category === filter);
+  const shown = list.filter((exercise) =>
+    (filter === "Todos" || exercise.category === filter) &&
+    (showAll.checked || exerciseGroups(exercise).includes(group.value))
+  );
   document.querySelector("#count").textContent = shown.length + (shown.length === 1 ? " ejercicio" : " ejercicios");
   for (const button of filterBar.children) {
     button.setAttribute("aria-pressed", String(button.textContent === filter));
   }
-  if (!shown.length) create("p", "Todavía no hay ejercicios en esta categoría.", cards);
+  if (!shown.length) {
+    const message = showAll.checked
+      ? "Todavía no hay ejercicios en esta categoría."
+      : "No hay ejercicios para esta selección. Marca «Mostrar todas las tarjetas» para editar las disponibles en esta categoría.";
+    create("p", message, cards).className = "empty";
+  }
 
   for (const exercise of shown) {
     const card = create("article", undefined, cards);
@@ -203,10 +231,17 @@ function openEditor(exercise) {
   form.elements.name.setCustomValidity("");
   form.elements.category.value = exercise?.category || (filter === "Todos" ? "Movilidad" : filter);
   settings.replaceChildren();
+  const selectedGroups = exercise ? exerciseGroups(exercise) : [group.value];
 
   for (const [id, label] of Object.entries(groups)) {
     const row = create("tr", undefined, settings);
     create("th", label, row).scope = "row";
+    const visible = create("input", undefined, create("td", undefined, row));
+    visible.type = "checkbox";
+    visible.name = "ageGroups";
+    visible.value = id;
+    visible.checked = selectedGroups.includes(id);
+    visible.setAttribute("aria-label", "Mostrar tarjeta para " + label);
     for (const [key, metricLabel] of Object.entries(metrics)) {
       const input = create("input", undefined, create("td", undefined, row));
       input.type = "number";
@@ -228,6 +263,7 @@ for (const category of ["Todos", ...Object.keys(categories)]) {
 }
 
 group.addEventListener("change", render);
+showAll.addEventListener("change", render);
 document.querySelector("#add").addEventListener("click", () => openEditor());
 for (const id of ["close", "cancel"]) {
   document.getElementById(id).addEventListener("click", () => editor.close());
@@ -257,7 +293,8 @@ form.addEventListener("submit", (event) => {
     ...(current || { id: crypto.randomUUID(), pose: "reach" }),
     name,
     category: form.elements.category.value,
-    plans
+    plans,
+    ageGroups: new FormData(form).getAll("ageGroups")
   };
   const next = current ? list.map((item) => item.id === current.id ? exercise : item) : [exercise, ...list];
   let persisted = true;

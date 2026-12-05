@@ -2,7 +2,7 @@
 
 Panel de ejercicios inspirado en dos láminas de entrenamiento. Incluye 23 tarjetas con ilustraciones propias y filtros para cardio, tren inferior, tren superior, zona media y movilidad.
 
-Selecciona un grupo de edad para consultar su planificación. Desde **Editar** puedes cambiar el nombre, la categoría, el número de series, las repeticiones por serie y su duración en segundos en cada uno de los cuatro grupos. Los valores iniciales están vacíos para que puedas definirlos. Los cambios se guardan en el navegador mediante almacenamiento local.
+Selecciona un grupo de edad para ver su planificación y las tarjetas asignadas. La selección inicial es orientativa y editable. Usa **Mostrar todas las tarjetas** para acceder a las que quedan fuera del grupo activo. Desde **Editar** puedes cambiar el nombre, la categoría, las edades en las que aparece la tarjeta, el número de series, las repeticiones por serie y su duración en segundos en cada uno de los cuatro grupos. Los valores iniciales están vacíos para que puedas definirlos. Los cambios se guardan en el navegador mediante almacenamiento local.
 
 ## Ejecutar en local
 
