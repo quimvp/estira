@@ -74,6 +74,7 @@ const group = document.querySelector("#group");
 const showAll = document.querySelector("#show-all");
 const status = document.querySelector("#status");
 const settings = document.querySelector("#settings");
+const imageInput = form.elements.imageUrl;
 const metrics = { sets: "Series", reps: "Reps. por serie", seconds: "Tiempo por serie" };
 let list = examples;
 let filter = "Todos";
@@ -172,6 +173,49 @@ function exerciseGroups(exercise) {
   return exercise.ageGroups ?? defaultGroups.get(exercise.id) ?? Object.keys(groups);
 }
 
+function httpsImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function renderArt(art, exercise) {
+  const preview = create("canvas", undefined, art);
+  preview.width = 520;
+  preview.height = 310;
+  preview.setAttribute("aria-hidden", "true");
+  draw(preview, exercise.pose, exercise.prop);
+
+  const imageUrl = httpsImageUrl(exercise.imageUrl);
+  if (!imageUrl) return;
+
+  const link = create("a", undefined, art);
+  link.className = "card-image";
+  link.href = imageUrl;
+  link.target = "_blank";
+  link.tabIndex = -1;
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", "Abrir imagen original de " + exercise.name + " (nueva pestaña)");
+
+  const image = create("img", undefined, link);
+  image.alt = "";
+  image.loading = "lazy";
+  image.referrerPolicy = "no-referrer";
+  image.addEventListener("load", () => {
+    link.classList.add("loaded");
+    link.removeAttribute("tabindex");
+    preview.remove();
+  }, { once: true });
+  image.addEventListener("error", () => {
+    link.remove();
+    create("span", "Imagen no disponible", art).className = "image-error";
+  }, { once: true });
+  image.src = imageUrl;
+}
+
 function render() {
   cards.replaceChildren();
   const shown = list.filter((exercise) =>
@@ -195,11 +239,7 @@ function render() {
     const art = create("div", undefined, card);
     art.className = "card-art";
     art.style.setProperty("--tile", categories[exercise.category]);
-    const preview = create("canvas", undefined, art);
-    preview.width = 520;
-    preview.height = 310;
-    preview.setAttribute("aria-hidden", "true");
-    draw(preview, exercise.pose, exercise.prop);
+    renderArt(art, exercise);
     create("span", exercise.category, art).className = "badge";
     const content = create("div", undefined, card);
     content.className = "card-content";
@@ -229,6 +269,8 @@ function openEditor(exercise) {
   document.querySelector("#editor-heading").textContent = exercise ? "Editar ejercicio" : "Añadir ejercicio";
   form.elements.name.value = exercise?.name || "";
   form.elements.name.setCustomValidity("");
+  imageInput.value = exercise?.imageUrl || "";
+  imageInput.setCustomValidity("");
   form.elements.category.value = exercise?.category || (filter === "Todos" ? "Movilidad" : filter);
   settings.replaceChildren();
   const selectedGroups = exercise ? exerciseGroups(exercise) : [group.value];
@@ -273,12 +315,20 @@ editor.addEventListener("close", () => {
   (replacement || (previousFocus?.isConnected ? previousFocus : document.querySelector("#add"))).focus();
 });
 form.elements.name.addEventListener("input", () => form.elements.name.setCustomValidity(""));
+imageInput.addEventListener("input", () => imageInput.setCustomValidity(""));
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = form.elements.name.value.trim();
   if (!name) {
     form.elements.name.setCustomValidity("Introduce un nombre para el ejercicio.");
     form.elements.name.reportValidity();
+    return;
+  }
+  const imageValue = imageInput.value.trim();
+  const imageUrl = httpsImageUrl(imageValue);
+  if (imageValue && !imageUrl) {
+    imageInput.setCustomValidity("Introduce una URL directa que empiece por https://.");
+    imageInput.reportValidity();
     return;
   }
   const plans = {};
@@ -293,6 +343,7 @@ form.addEventListener("submit", (event) => {
     ...(current || { id: crypto.randomUUID(), pose: "reach" }),
     name,
     category: form.elements.category.value,
+    imageUrl,
     plans,
     ageGroups: new FormData(form).getAll("ageGroups")
   };

@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="styles.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header class="wrap top">
@@ -48,6 +48,10 @@
     <div class="dialog-head"><h2 id="editor-heading">Editar ejercicio</h2><button class="close" id="close" type="button" aria-label="Cerrar">×</button></div>
     <label>Nombre del ejercicio<input name="name" maxlength="80" required></label>
     <label>Categoría<select name="category"><option>Cardio</option><option>Tren inferior</option><option>Tren superior</option><option>Zona media</option><option>Movilidad</option></select></label>
+    <label>URL de la imagen (opcional)
+      <input type="url" name="imageUrl" placeholder="https://…" aria-describedby="image-hint">
+      <small id="image-hint" class="field-hint">Pega un enlace HTTPS directo a la imagen. Borra la URL para volver a la ilustración.</small>
+    </label>
     <fieldset><legend id="settings-heading">Disponibilidad y series por edad</legend>
       <p class="hint">Marca en qué edades aparece la tarjeta. El tiempo se indica en segundos por serie.</p>
       <table><thead><tr><th scope="col">Edad</th><th scope="col">Mostrar</th><th scope="col">Series</th><th scope="col">Reps.</th><th scope="col">Seg.</th></tr></thead><tbody id="settings"></tbody></table>
