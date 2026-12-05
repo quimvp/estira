@@ -190,12 +190,12 @@ function renderArt(art, exercise) {
   draw(preview, exercise.pose, exercise.prop);
 }
 
-function addImageLink(actions, exercise) {
+function addImageLink(art, exercise) {
   const imageUrl = httpsImageUrl(exercise.imageUrl);
   if (!imageUrl) return;
 
   const label = "Abrir imagen vinculada de " + exercise.name + " (nueva pestaña)";
-  const link = create("a", "↗", actions);
+  const link = create("a", "↗", art);
   link.className = "image-link";
   link.href = imageUrl;
   link.target = "_blank";
@@ -229,15 +229,13 @@ function render() {
     art.style.setProperty("--tile", categories[exercise.category]);
     renderArt(art, exercise);
     create("span", exercise.category, art).className = "badge";
+    addImageLink(art, exercise);
     const content = create("div", undefined, card);
     content.className = "card-content";
     const title = create("div", undefined, content);
     title.className = "card-title";
     create("h3", exercise.name, title);
-    const actions = create("div", undefined, title);
-    actions.className = "card-actions";
-    addImageLink(actions, exercise);
-    const edit = create("button", "Editar", actions);
+    const edit = create("button", "Editar", title);
     edit.type = "button";
     edit.className = "edit";
     edit.dataset.exercise = exercise.id;

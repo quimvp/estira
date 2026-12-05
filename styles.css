@@ -60,8 +60,7 @@ select, input { border: 1px solid #cbd4c8; background: #fff; border-radius: 9px;
 .card h3 { margin: 0; font-size: 1.11rem; overflow-wrap: anywhere; }
 .card-title { display: flex; align-items: start; justify-content: space-between; gap: 5px; }
 .edit { border: 1px solid var(--line); border-radius: 30px; background: transparent; padding: 4px 9px; font-size: .75rem; }
-.card-actions { display: flex; flex: none; align-items: center; gap: 5px; }
-.image-link { display: grid; place-items: center; width: 30px; min-height: 28px; border: 1px solid var(--line); border-radius: 30px; font: 700 1rem system-ui, sans-serif; }
+.image-link { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; background: #fffdf7; border: 1px solid var(--line); border-radius: 30px; font: 700 1rem system-ui, sans-serif; }
 .image-link:hover, .edit:hover { background: #e9f0d7; }
 dl { display: grid; grid-template-columns: repeat(3,1fr); margin: 12px 0 0; gap: 5px; }
 dl div { background: #f2f4e9; padding: 8px 4px; border-radius: 8px; text-align: center; }
