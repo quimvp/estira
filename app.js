@@ -188,32 +188,20 @@ function renderArt(art, exercise) {
   preview.height = 310;
   preview.setAttribute("aria-hidden", "true");
   draw(preview, exercise.pose, exercise.prop);
+}
 
+function addImageLink(actions, exercise) {
   const imageUrl = httpsImageUrl(exercise.imageUrl);
   if (!imageUrl) return;
 
-  const link = create("a", undefined, art);
-  link.className = "card-image";
+  const label = "Abrir imagen vinculada de " + exercise.name + " (nueva pestaña)";
+  const link = create("a", "↗", actions);
+  link.className = "image-link";
   link.href = imageUrl;
   link.target = "_blank";
-  link.tabIndex = -1;
   link.rel = "noopener noreferrer";
-  link.setAttribute("aria-label", "Abrir imagen original de " + exercise.name + " (nueva pestaña)");
-
-  const image = create("img", undefined, link);
-  image.alt = "";
-  image.loading = "lazy";
-  image.referrerPolicy = "no-referrer";
-  image.addEventListener("load", () => {
-    link.classList.add("loaded");
-    link.removeAttribute("tabindex");
-    preview.remove();
-  }, { once: true });
-  image.addEventListener("error", () => {
-    link.remove();
-    create("span", "Imagen no disponible", art).className = "image-error";
-  }, { once: true });
-  image.src = imageUrl;
+  link.title = "Abrir imagen en otra pestaña";
+  link.setAttribute("aria-label", label);
 }
 
 function render() {
@@ -246,7 +234,10 @@ function render() {
     const title = create("div", undefined, content);
     title.className = "card-title";
     create("h3", exercise.name, title);
-    const edit = create("button", "Editar", title);
+    const actions = create("div", undefined, title);
+    actions.className = "card-actions";
+    addImageLink(actions, exercise);
+    const edit = create("button", "Editar", actions);
     edit.type = "button";
     edit.className = "edit";
     edit.dataset.exercise = exercise.id;
